@@ -4,7 +4,7 @@
 
 All three artwork identifiers are present in the upstream Erikk demo. The copy and Fashionwerk masthead are recognizable there as well. This is evidence of provenance and does not establish permission for public Git mirrors, automatic source archives, screenshots or CDN redistribution.
 
-The maintainer subsequently confirmed permission to publish the inherited material in this public GitHub repository. That confirmation does not grant downstream users an MIT license to the inherited material. Check the applicable terms before separately distributing screenshots, website archives or CDN assets.
+The maintainer confirmed public repository publication and directed GitHub Pages hosting. Downstream use of the inherited material remains governed by its applicable licenses. Check those terms before separately distributing screenshots, downloadable website archives or CDN assets.
 
 | Local material | Evidence | Publication condition |
 | --- | --- | --- |
