@@ -21,4 +21,4 @@ The seven input files were backed up before modifying the page. The separate sib
 
 ## Publication handoff
 
-The live Pages URL and v1.0.0 CDN probe returned 404. The GitHub connector returned a suspended-account error. Resolve authorized GitHub access independently of asset rights. Once both are clear, push without force, validate the exact deployed SHA, then publish the stable release. Keep screenshots that show template assets private until their redistribution terms are documented.
+The GitHub connector initially returned a suspended-account error. Local Git credentials succeeded after the maintainer confirmed permission for the public repository. The Pages workflow was skipped, and the live Pages URL and v1.0.0 CDN probe returned 404. Verify permissions for those distribution channels before enabling publication. Then validate the exact deployed SHA and publish the stable release. Keep screenshots that show template assets private until their redistribution terms are documented.
