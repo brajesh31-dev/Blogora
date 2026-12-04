@@ -21,7 +21,7 @@ flowchart LR
 
 ## Configuration
 
-There is no `.env` file or runtime configuration. Canonical deployment URLs in HTML, robots and sitemap must agree. `PUBLICATION_RIGHTS_CONFIRMED` is a GitHub repository variable consumed by Pages and stable release jobs. It records that redistribution has been cleared and is not a credential.
+There is no `.env` file or runtime configuration. Canonical deployment URLs in HTML, robots and sitemap must agree. The Pages workflow uses `PAGES_HOSTING_CONFIRMED` for hosting clearance. The stable release workflow uses `PUBLICATION_RIGHTS_CONFIRMED` for separate archive and CDN redistribution clearance.
 
 | Change | Update together |
 | --- | --- |
