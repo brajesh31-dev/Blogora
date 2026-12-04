@@ -28,7 +28,7 @@ Blogora is the repository name for a responsive fashion-agency layout study. The
 
 The layout demonstrates how the same content can read naturally in a narrow vertical stack and become an editorial composition on wider screens. The browser renders the page directly from HTML and authored CSS. There are no article routes, feed, forms, user accounts, application JavaScript, content management system, or persistent app state.
 
-The intended [GitHub Pages URL](https://brajesh31-dev.github.io/Blogora/) returned HTTP 404 during the local audit. This repository contains a workflow for publishing the original page once rights and access are resolved.
+The intended [GitHub Pages URL](https://brajesh31-dev.github.io/Blogora/) returns HTTP 404 while Pages is disabled. The public repository contains the workflow for publishing the page.
 
 ### Problem and objectives
 
@@ -97,7 +97,7 @@ Edit the service copy in each `.service` block. Each block has two paragraphs fo
 
 The layout uses flexbox, square image boxes, `object-fit: cover`, system sans-serif headings and monospace copy. Desktop raises heading sizes and expands the main padding and gaps. No JavaScript observes viewport size. See [responsive design](docs/responsive-design.md) for the breakpoint and regression matrix.
 
-Local browser captures were recorded at 320, 375, 425, 768, 899, 900, 1024, 1440 and 1920 CSS pixels. Both the 1,000-pixel viewport and complete main-content captures matched byte for byte at all nine widths. The added footer is outside the original main content. The local evidence includes the original artwork and stays outside the tracked repository pending redistribution clearance.
+Local browser captures were recorded at 320, 375, 425, 768, 899, 900, 1024, 1440 and 1920 CSS pixels. The initial complete main-content captures matched at all nine widths. Post-push CI found horizontal overflow at 320px on Ubuntu Chrome. The narrow heading wrap resolved it and changed the local 320px capture. The other eight captures still match. The added footer is outside the original main content.
 
 ### Typography and palette
 
@@ -162,7 +162,7 @@ The site check validates asset paths, heading shape, structured-data parsing, ca
 <!-- repo-status:start -->
 | Source | Latest recorded value |
 | --- | --- |
-| CI, Pages and CDN | Awaiting first GitHub Actions runs |
+| CI, Pages and CDN | See the linked workflow runs |
 | Stable release | Awaiting first verified publication |
 <!-- repo-status:end -->
 
@@ -217,4 +217,4 @@ See [contribution guidance](CONTRIBUTING.md), [security reporting](SECURITY.md),
 - The inherited demonstration contains no article reader, authoring interface, internal menu or backend.
 - The browser matrix covers Chrome and documents checks still needed for other browser and assistive technology combinations.
 - Availability of Pages, released assets and pinned CDN content needs confirmation from the remote endpoint.
-- The workspace lacks evidence of authorization for redistribution of the inherited material. Local review and edits are recorded independently of public publication.
+- Permission to publish in the public repository was confirmed. Review the scope for separate hosting, release assets and CDN redistribution before enabling them.
