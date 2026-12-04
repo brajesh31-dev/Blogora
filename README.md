@@ -28,7 +28,7 @@ Blogora is the repository name for a responsive fashion-agency layout study. The
 
 The layout demonstrates how the same content can read naturally in a narrow vertical stack and become an editorial composition on wider screens. The browser renders the page directly from HTML and authored CSS. There are no article routes, feed, forms, user accounts, application JavaScript, content management system, or persistent app state.
 
-The intended [GitHub Pages URL](https://brajesh31-dev.github.io/Blogora/) returns HTTP 404 while Pages is disabled. The public repository contains the workflow for publishing the page.
+The original page is hosted at the [Blogora GitHub Pages URL](https://brajesh31-dev.github.io/Blogora/). The site's `revision.txt` identifies the published commit.
 
 ### Problem and objectives
 
@@ -50,7 +50,7 @@ The address is a file URL. Check the masthead, the two photos, and the portrait 
 
 ### Configuration
 
-The runtime needs no environment variables, authentication token or configuration file. The deployment and release workflows read the repository's publication-rights variable after reviewing [asset scope](NOTICE.md). The browser development script optionally reads the axe-core script location for the two automated accessibility samples.
+The runtime needs no environment variables, authentication token or configuration file. The deployment workflow checks `PAGES_HOSTING_CONFIRMED`. The release workflow checks `PUBLICATION_RIGHTS_CONFIRMED` for separate asset redistribution. See the [asset scope](NOTICE.md). The browser development script optionally reads the axe-core script location for the two automated accessibility samples.
 
 ## Architecture and stack
 
@@ -217,4 +217,4 @@ See [contribution guidance](CONTRIBUTING.md), [security reporting](SECURITY.md),
 - The inherited demonstration contains no article reader, authoring interface, internal menu or backend.
 - The browser matrix covers Chrome and documents checks still needed for other browser and assistive technology combinations.
 - Availability of Pages, released assets and pinned CDN content needs confirmation from the remote endpoint.
-- Permission to publish in the public repository was confirmed. Review the scope for separate hosting, release assets and CDN redistribution before enabling them.
+- The public repository and Pages hosting are authorized. Release archives and CDN redistribution require separate clearance.
