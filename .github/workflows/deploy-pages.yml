@@ -1,0 +1,53 @@
+name: Deploy Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main' && vars.PUBLICATION_RIGHTS_CONFIRMED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
+      - shell: pwsh
+        run: ./scripts/site.ps1 -Build
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
+        with:
+          path: _site
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
+      - name: Verify deployed commit
+        env:
+          SITE_URL: ${{ steps.pages.outputs.page_url }}
+        run: |
+          set -eu
+          for attempt in {1..15}; do
+            revision=$(curl -fsS --max-time 10 "${SITE_URL%/}/revision.txt?sha=$GITHUB_SHA" || true)
+            if [ "$revision" = "$GITHUB_SHA" ]; then
+              curl -fsS "${SITE_URL%/}/sitemap.xml" | grep -F '<loc>https://brajesh31-dev.github.io/Blogora/</loc>'
+              curl -fsS "${SITE_URL%/}/style.css" -o /dev/null
+              exit 0
+            fi
+            sleep 8
+          done
+          exit 1
