@@ -192,3 +192,9 @@ main{
         }
     }
 }
+
+@media (max-width: 375px) {
+    main .vertical-text .bottom .text h2 {
+        overflow-wrap: anywhere;
+    }
+}
