@@ -172,4 +172,9 @@ main .vertical-text .bottom .text p {
   main .vertical-text .bottom .text p {
     margin-top: auto;
   }
+}
+@media (max-width: 375px) {
+  main .vertical-text .bottom .text h2 {
+    overflow-wrap: anywhere;
+  }
 }/*# sourceMappingURL=style.css.map */
