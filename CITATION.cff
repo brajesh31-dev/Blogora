@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Cite Blogora for repository documentation and tooling, and retain separate template attribution."
+title: Blogora
+type: software
+authors:
+  - family-names: Kumar
+    given-names: Brajesh
+repository-code: "https://github.com/brajesh31-dev/Blogora"
+abstract: "Repository documentation and tooling for a preserved static responsive fashion-agency layout exercise."
