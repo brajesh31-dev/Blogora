@@ -1,0 +1,53 @@
+name: Publish stable release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing stable tag whose commit has passed CI and deployment
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: stable-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && vars.PUBLICATION_RIGHTS_CONFIRMED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: write
+    env:
+      TAG: ${{ inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify release candidate
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          commit=$(git rev-parse "refs/tags/$TAG^{commit}")
+          git merge-base --is-ancestor "$commit" HEAD
+          for workflow in ci.yml deploy-pages.yml; do
+            result=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$workflow/runs?head_sha=$commit&branch=main&status=success" --jq '.total_count')
+            test "$result" -gt 0
+          done
+          test "$(curl -fsS "https://brajesh31-dev.github.io/Blogora/revision.txt?sha=$commit")" = "$commit"
+          git checkout --detach "$commit"
+          test "$(head -n 1 RELEASE_NOTES.md)" = "# Blogora $TAG release draft"
+      - shell: pwsh
+        run: |
+          ./scripts/site.ps1 -Build
+          ./scripts/check-public.ps1 -Tag $env:TAG
+      - name: Package and publish
+        run: |
+          set -euo pipefail
+          artifact="Blogora-$TAG-website.zip"
+          (cd _site && zip -qr "../$artifact" .)
+          sha256sum "$artifact" > SHA256SUMS
+          gh release create "$TAG" --verify-tag --title "Blogora $TAG" --notes-file RELEASE_NOTES.md "$artifact" SHA256SUMS
