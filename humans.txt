@@ -1,0 +1,6 @@
+Project: Blogora
+Maintainer: Brajesh Kumar (brajesh31-dev, previously brajesh31)
+GitHub: https://github.com/brajesh31-dev
+Portfolio: https://brajesh31.com/
+Technology: HTML, CSS, SCSS
+Visual provenance: Erikk by Pawel Gola. See NOTICE.md in the repository.
