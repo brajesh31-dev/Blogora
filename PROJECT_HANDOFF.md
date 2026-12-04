@@ -21,4 +21,4 @@ The seven input files were backed up before modifying the page. The separate sib
 
 ## Publication handoff
 
-The GitHub connector initially returned a suspended-account error. Local Git credentials succeeded after the maintainer confirmed permission for the public repository. The Pages workflow was skipped, and the live Pages URL and v1.0.0 CDN probe returned 404. Verify permissions for those distribution channels before enabling publication. Then validate the exact deployed SHA and publish the stable release. Keep screenshots that show template assets private until their redistribution terms are documented.
+Local Git credentials provide access for the public repository and GitHub Pages, which use separate publication settings from releases. Verify the exact deployed SHA through the site's revision marker. Archive and CDN distribution require independent clearance before a stable release. Keep screenshots that show template assets private until their redistribution terms are documented.
