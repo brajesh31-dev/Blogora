@@ -1,0 +1,3 @@
+User-agent: *
+Disallow:
+Sitemap: https://brajesh31-dev.github.io/Blogora/sitemap.xml
