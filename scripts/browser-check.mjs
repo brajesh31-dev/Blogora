@@ -70,9 +70,16 @@ try {
         const { result, exceptionDetails } = await call('Runtime.evaluate', {
             expression: `(() => {
                 const section = document.querySelector('.image-text');
+                const overflow = document.documentElement.scrollWidth > innerWidth
+                    ? [...document.querySelectorAll('main *')].filter(element => {
+                        const bounds = element.getBoundingClientRect();
+                        return Math.max(bounds.right, bounds.left + element.scrollWidth) > innerWidth;
+                    }).slice(0, 8).map(element => element.className || element.tagName)
+                    : [];
                 return {
                     width: innerWidth,
                     scrollWidth: document.documentElement.scrollWidth,
+                    overflow,
                     imagesLoaded: [...document.images].every(image => image.complete && image.naturalWidth),
                     direction: section && getComputedStyle(section).flexDirection,
                     sections: document.querySelectorAll('main > section').length,
@@ -87,7 +94,7 @@ try {
         assert.equal(page.imagesLoaded, true, 'Every image loaded');
         assert.equal(page.sections, 3, 'Original page sections');
         assert.equal(page.direction, width < 900 ? 'column' : 'row-reverse');
-        assert.equal(page.scrollWidth, width, 'No horizontal overflow');
+        assert.equal(page.scrollWidth, width, `No horizontal overflow at ${width}px: ${page.overflow.join(', ')}`);
         if (axe && [375, 1440].includes(width)) {
             const { exceptionDetails: injectionError } = await call('Runtime.evaluate', { expression: axe });
             assert(!injectionError, 'Could not load axe-core');
