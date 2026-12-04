@@ -21,6 +21,8 @@ flowchart TD
 
 Intrinsic content size, gap, available width and flex shrinking determine actual computed columns. The stylesheet uses a sideways writing mode for the label and resets body copy to its normal writing mode. CSS viewport measurement and device pixels differ on high-DPI devices. Use Chrome's reported `innerWidth` for comparisons.
 
+At widths up to 375px, the about heading can wrap inside words when a platform's font metrics would otherwise exceed the available width. CI caught a 14px horizontal overflow at 320px on Ubuntu Chrome. The fallback is scoped to that heading, and the 900px layout transition is unchanged.
+
 ## Verification matrix
 
 | Widths | Purpose |
