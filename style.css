@@ -114,7 +114,7 @@ main .vertical-text .bottom p {
   writing-mode: sideways-rl;
   padding-top: 0.5em;
 }
-main .vertical-text .bottom .text h1 {
+main .vertical-text .bottom .text h2 {
   font-size: 3em;
   font-weight: 200;
   text-transform: uppercase;
@@ -166,7 +166,7 @@ main .vertical-text .bottom .text p {
     display: flex;
     flex-direction: column;
   }
-  main .vertical-text .bottom .text h1 {
+  main .vertical-text .bottom .text h2 {
     font-size: 6em;
   }
   main .vertical-text .bottom .text p {
