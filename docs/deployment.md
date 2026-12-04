@@ -2,11 +2,11 @@
 
 ## Prerequisites
 
-- Public redistribution clearance documented in [NOTICE.md](../NOTICE.md).
+- Pages hosting clearance documented in [NOTICE.md](../NOTICE.md).
 - Authorized write access to `brajesh31-dev/Blogora`.
 - A reviewed `main` revision and successful local [validation](testing.md).
 - Pages publishing source set to **GitHub Actions** in repository settings.
-- Repository Actions variable `PUBLICATION_RIGHTS_CONFIRMED=true` after clearing rights for the project and artifacts.
+- Repository Actions variable `PAGES_HOSTING_CONFIRMED=true` after clearing rights for Pages hosting.
 
 ## Build and deploy
 
