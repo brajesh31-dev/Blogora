@@ -12,24 +12,46 @@ if (screenshots) await mkdir(screenshots, { recursive: true });
 const axe = process.env.BLOGORA_AXE_SOURCE
     ? await readFile(process.env.BLOGORA_AXE_SOURCE, 'utf8')
     : null;
-const profile = await mkdtemp(join(tmpdir(), 'blogora-chrome-'));
-const child = spawn(chrome, [
-    '--headless', '--hide-scrollbars', '--no-first-run', '--remote-debugging-port=0',
-    `--user-data-dir=${profile}`, 'about:blank',
-], { stdio: 'ignore' });
-const closed = new Promise(resolve => {
-    child.once('close', resolve);
-    child.once('error', resolve);
-});
+async function startChrome() {
+    for (let attempt = 1; attempt <= 2; attempt++) {
+        const profile = await mkdtemp(join(tmpdir(), 'blogora-chrome-'));
+        const child = spawn(chrome, [
+            '--headless', '--hide-scrollbars', '--no-first-run', '--disable-dev-shm-usage',
+            '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank',
+        ], { stdio: ['ignore', 'ignore', 'pipe'] });
+        let diagnostics = '';
+        let stopping = false;
+        child.stderr.setEncoding('utf8');
+        child.stderr.on('data', chunk => { diagnostics = (diagnostics + chunk).slice(-2000); });
+        child.once('error', error => {
+            diagnostics += error.message;
+            stopping = true;
+        });
+        const closed = new Promise(resolve => child.once('close', () => {
+            stopping = true;
+            resolve();
+        }));
+        const stop = async () => {
+            child.kill();
+            await closed;
+            await rm(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+        };
+        for (let poll = 0; poll < 200 && !stopping; poll++) {
+            const file = await readFile(join(profile, 'DevToolsActivePort'), 'utf8').catch(() => '');
+            const port = file.split('\n')[0].trim();
+            if (port) return { port, stop };
+            await delay(100);
+        }
+        await stop();
+        const detail = `Chrome startup attempt ${attempt} failed: ${diagnostics.trim() || 'DevTools port unavailable'}`;
+        if (attempt === 2) throw new Error(detail);
+        console.warn(detail);
+    }
+}
+
+const { port, stop } = await startChrome();
 let socket;
 try {
-    let port;
-    for (let attempt = 0; attempt < 100 && !port; attempt++) {
-        const file = await readFile(join(profile, 'DevToolsActivePort'), 'utf8').catch(() => '');
-        port = file.split('\n')[0];
-        if (!port) await delay(100);
-    }
-    assert(port, 'Chrome did not start');
     const targets = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
     socket = new WebSocket(targets.find(target => target.type === 'page').webSocketDebuggerUrl);
     await new Promise((resolve, reject) => {
@@ -120,7 +142,5 @@ try {
     }
 } finally {
     socket?.close();
-    child.kill();
-    await closed;
-    await rm(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+    await stop();
 }
