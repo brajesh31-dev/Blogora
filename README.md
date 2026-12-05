@@ -162,8 +162,13 @@ The site check validates asset paths, heading shape, structured-data parsing, ca
 <!-- repo-status:start -->
 | Source | Latest recorded value |
 | --- | --- |
-| CI, Pages and CDN | See the linked workflow runs |
-| Stable release | Awaiting first verified publication |
+| GitHub stars | 0 |
+| GitHub forks | 0 |
+| Technical documents | 17 |
+| CI | [success](https://github.com/brajesh31-dev/Blogora/actions/runs/47445377663) |
+| Pages | [success](https://github.com/brajesh31-dev/Blogora/actions/runs/47445377683) |
+| Stable release | No stable release |
+| CDN | No completed runs |
 <!-- repo-status:end -->
 
 Review [deployment](docs/deployment.md) and [automation](docs/automation.md) before enabling GitHub Actions publication.
