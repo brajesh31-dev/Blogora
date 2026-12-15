@@ -34,6 +34,24 @@ At widths up to 375px, the about heading can wrap inside words when a platform's
 
 Build the package and run [browser validation](testing.md) using a pinned Chrome version for pixel comparison. Browser zoom, system font metrics and browser implementation can change line wrapping. Test Safari and Firefox separately when changing the writing mode or flex behavior.
 
+## Review protocol for a layout change
+
+Start with a side-by-side review of **899px** and **900px**. At 899px, verify that the image precedes the copy and that the text does not run underneath the photo. At 900px, confirm that the service image moves to the right but the about image remains to the left. A change that removes the visible spacer can look harmless at 1440px yet squeeze the first row immediately above the breakpoint.
+
+1. Serve the project through a local static origin at its GitHub Pages subpath. Use [installation](../INSTALLATION.md) for the host setup.
+2. At 320px and 375px, look for horizontal scrolling after both photos load. Check the about heading with the system default font and the longest service label. A cropped photo frame is intentional; missing words or clipped links are not.
+3. Check the masthead, services, and about section in source order with CSS disabled. Then re-enable CSS and use Tab to verify that footer links remain in a predictable focus sequence. Visual flex reversal should not be used to explain a keyboard focus jump.
+4. Compare the final layout with the prior commit at the same browser, zoom and width. Record which screenshots or measurements differ. A pixel comparison across different toolchains can produce text differences that are not regressions; distinguish those from overflow or lost content.
+5. When a patch includes `style.scss`, inspect matching compiled CSS and source map. A local SCSS-only edit is not visible to a reader until the linked stylesheet is updated.
+
+### Measure overflow without mixing pixel units
+
+In DevTools, compare `document.documentElement.scrollWidth` with `document.documentElement.clientWidth` after images load. Report the CSS viewport width, zoom, browser/version, region and the exact relationship, for example “320px viewport, page is 14px wider.” A high-DPI screenshot has a different bitmap width, so use the CSS viewport measurement to identify the breakpoint.
+
+### Separate layout evidence from asset redistribution
+
+The [layout schematic](../assets/layout-study.svg) is an original geometry illustration; it does not include the supplied photographs or wordmark. Compare the [existing hosted page](https://brajesh31-dev.github.io/Blogora/) for the actual composition. If collecting or distributing new captures, check the [asset and license scope](../NOTICE.md) first. A successful browser test does not grant a right to redistribute a screenshot.
+
 ## Design decisions
 
 Spacing and type size are defined in the existing global and section selectors. The grayscale artwork and browser-default text backgrounds are core to the exercise. The new Blogora branding colors are used in the repository assets. Maintain separation to avoid changing the original palette in ordinary repository updates.
