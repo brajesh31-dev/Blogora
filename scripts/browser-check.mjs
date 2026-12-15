@@ -105,6 +105,7 @@ try {
                     imagesLoaded: [...document.images].every(image => image.complete && image.naturalWidth),
                     direction: section && getComputedStyle(section).flexDirection,
                     sections: document.querySelectorAll('main > section').length,
+                    applicationScripts: [...document.scripts].filter(script => script.type !== 'application/ld+json').length,
                     mainHeight: Math.ceil(document.querySelector('main').getBoundingClientRect().height),
                 };
             })()`,
@@ -115,6 +116,7 @@ try {
         assert.equal(page.width, width, 'Chrome viewport width');
         assert.equal(page.imagesLoaded, true, 'Every image loaded');
         assert.equal(page.sections, 3, 'Original page sections');
+        assert.equal(page.applicationScripts, 0, 'The published page has no application JavaScript');
         assert.equal(page.direction, width < 900 ? 'column' : 'row-reverse');
         assert.equal(page.scrollWidth, width, `No horizontal overflow at ${width}px: ${page.overflow.join(', ')}`);
         if (axe && [375, 1440].includes(width)) {
