@@ -33,3 +33,7 @@ Inspect run logs for the affected SHA and resolve the first failed step. Check D
 A release published by the workflow token may not trigger another workflow. Dispatch the CDN check manually for that tag if no separate post-release run appears. The release job already checks real CDN responses before publication.
 
 References: [Actions workflow syntax](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax), [workflow token triggers](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow).
+
+## Review a tooling-only update
+
+Changes to Node setup, the lockfile, or the HTML checker should leave the browser HTML, CSS, content and images byte-identical. Run the existing JavaScript syntax, HTML/CSS and viewport checks, then compare the deployed revision if the existing Pages clearance allows deployment. A skipped Pages job is not a failing source check or a reason to change clearance. Do not create a release, tag, CDN delivery, or new archive for a validation-only update.
