@@ -38,6 +38,7 @@ Baseline and final captures must use identical browser builds, device scale, vie
 | Documentation syntax | Heading links and Mermaid parsing | Missing anchor or invalid diagram syntax |
 | Accessibility smoke test | axe-core at 375px and 1440px | Automated rule found a violation |
 | Layout | Measured width and no horizontal overflow | Reflow or selector issue |
+| Static runtime | No executable script tags at any checked width; JSON-LD is metadata | A new browser runtime dependency was introduced |
 | Breakpoint | Column through 899 and reversed row at 900 | Wrong CSS loaded or changed query |
 | Hosted revision | Deployment revision marker | Deployed commit differs |
 | CDN | Media type and Git blob bytes | CDN served the wrong asset or error body |
