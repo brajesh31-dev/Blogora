@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 520" width="1080" height="520" role="img" aria-labelledby="t d">
+<title id="t">Blogora responsive layout comparison</title>
+<desc id="d">A wireframe compares a narrow portrait-first services stack with a two-column desktop composition. It uses abstract blocks rather than copying source imagery.</desc>
+<defs><pattern id="h" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M-2 2L2-2m-2 12L10 0m0 12l4-4" stroke="#5b5646" opacity=".65"/></pattern></defs>
+<rect width="1080" height="520" rx="25" fill="#171715"/>
+<path d="M44 108h992M383 154v317" stroke="#48463f"/>
+<g fill="#f6f0de" font-family="system-ui,sans-serif"><text x="45" y="72" font-size="31" font-weight="700">Blogora / layout anatomy</text><g fill="#f4d48b" font-size="17" font-weight="650"><text x="46" y="144">01 / NARROW</text><text x="417" y="144">02 / WIDE</text></g><g font-size="15"><text x="72" y="457">DOM order remains the same</text><text x="445" y="457">CSS changes the visual row direction</text></g></g>
+<g stroke="#847a60" fill="#24231e"><rect x="47" y="171" width="299" height="248" rx="9"/><rect x="416" y="171" width="620" height="248" rx="9"/></g>
+<g fill="url(#h)" stroke="#e1c480"><rect x="72" y="222" width="118" height="118"/><rect x="796" y="236" width="184" height="144"/></g>
+<g fill="#f4d48b"><rect x="72" y="198" width="192" height="6"/><rect x="444" y="198" width="538" height="6"/><rect x="72" y="355" width="164" height="6"/><rect x="444" y="237" width="250" height="9"/></g>
+<g stroke="#a79d83" stroke-width="3"><path d="M72 377h234m-234 13h197M444 267h280m-280 14h248m-248 30h280m-280 14h280m-280 14h280m-280 14h280"/></g>
+<text x="44" y="490" font-family="system-ui,sans-serif" font-size="13" fill="#c8bea1">CSS layout schematic, not a screenshot · Reflow at 900 CSS pixels</text>
+</svg>
