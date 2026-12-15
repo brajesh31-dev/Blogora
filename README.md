@@ -8,6 +8,12 @@
 
 Blogora is the repository name for a responsive fashion-agency layout study. The supplied page displays the Fashionwerk masthead, fashion photography, a service list, and an agency introduction. Brajesh Kumar maintains Blogora. The Fashionwerk artwork and template material have distinct provenance. See [NOTICE.md](NOTICE.md).
 
+[🌐 View the hosted page](https://brajesh31-dev.github.io/Blogora/) · [📚 Documentation](docs/README.md) · [♿ Accessibility](ACCESSIBILITY.md) · [⚖️ Asset scope](NOTICE.md)
+
+![Original layout schematic: at narrow widths the photo stacks above text; at wide widths the services photo moves right](assets/layout-study.svg)
+
+The diagram shows the layout mechanics without reusing the supplied artwork. Follow the live link above to inspect the original page.
+
 ## Contents
 
 - [What the site does](#what-the-site-does)
@@ -95,7 +101,7 @@ Edit the service copy in each `.service` block. Each block has two paragraphs fo
 | Below 900px | Stacked image and copy | Stacked image and text block |
 | 900px and wider | Reversed row with image visually on the right | Row with image on the left and vertical label toward the outside |
 
-The layout uses flexbox, square image boxes, `object-fit: cover`, system sans-serif headings and monospace copy. Desktop raises heading sizes and expands the main padding and gaps. No JavaScript observes viewport size. See [responsive design](docs/responsive-design.md) for the breakpoint and regression matrix.
+The layout uses flexbox, square image boxes, `object-fit: cover`, system sans-serif headings and monospace copy. Desktop raises heading sizes and expands the main padding and gaps. No JavaScript observes viewport size. See the [responsive review protocol](docs/responsive-design.md#review-protocol-for-a-layout-change) for the breakpoint, overflow measurements and browser comparison.
 
 Local browser captures were recorded at 320, 375, 425, 768, 899, 900, 1024, 1440 and 1920 CSS pixels. The initial complete main-content captures matched at all nine widths. Post-push CI found horizontal overflow at 320px on Ubuntu Chrome. The narrow heading wrap resolved it and changed the local 320px capture. The other eight captures still match. The added footer is outside the original main content.
 
