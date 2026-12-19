@@ -168,7 +168,7 @@ The site check validates asset paths, heading shape, structured-data parsing, ca
 <!-- repo-status:start -->
 | Source | Latest recorded value |
 | --- | --- |
-| GitHub stars | 4 |
+| GitHub stars | 1 |
 | GitHub forks | 1 |
 | Technical documents | 17 |
 | CI | [success](https://github.com/brajesh31-dev/Blogora/actions/runs/49481042206) |
